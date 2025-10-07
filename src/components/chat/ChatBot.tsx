@@ -31,7 +31,7 @@ function getGeneralBotResponse(userInput: string): { answer: string; redirect: n
     return {
       answer:
         "DSA stands for Data Structures and Algorithms. They're the foundation for most technical interviews. Placify's <b>Study Material Hub</b> covers DSA topics in depth.",
-      redirect: { label: "Study Material Hub", path: "/studymaterials" }
+      redirect: { label: "Study Material Hub", path: "/study-materials" }
     };
   }
   // RESUME/BIO/CV FIELD

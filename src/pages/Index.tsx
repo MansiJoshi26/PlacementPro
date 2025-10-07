@@ -48,7 +48,7 @@ const Index = () => {
       title: "Study Material Hub",
       description: "Comprehensive resources for DSA, system design, aptitude, and communication skills",
       color: "from-blue-500 to-cyan-500",
-      route: "/studymaterials",
+      route: "/study-materials",
     },
     {
       icon: Users,

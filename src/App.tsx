@@ -34,14 +34,14 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/studymaterials" element={<StudyMaterials />} />
+           <Route path="/study-materials" element={<StudyMaterials />} /> 
             <Route path="/resume-checker" element={<ResumeChecker />} />
             <Route path="/companies" element={<Companies />} />
             <Route path="/study-plans" element={<StudyPlans />} />
             <Route path="/tests" element={<Tests />} />
             <Route path="/resources" element={<Resources />} />
             <Route path="/chatbot" element={<ChatBotPage />} />
-
+            
             <Route path="*" element={<NotFound />} />
           </Routes>
         </div>

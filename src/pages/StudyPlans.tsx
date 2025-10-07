@@ -207,9 +207,13 @@ const StudyPlans = () => {
     }
   ];
 
-  const currentPlan = mockStudyPlans[selectedYear as unknown as keyof typeof mockStudyPlans];
-  const completedMilestones = currentPlan.milestones.filter(m => m.completed).length;
-  const progressPercentage = Math.round((completedMilestones / currentPlan.milestones.length) * 100);
+  const currentPlan = mockStudyPlans[selectedYear];
+const total = currentPlan.milestones.length;
+const done = currentPlan.milestones.filter(a => a.completed).length;
+const progress = Math.round((done / total) * 100);
+
+console.log(`You’ve completed ${progress}% of your plan!`);
+
 
   const handleTakeTest = () => {
     navigate('/tests');
@@ -281,16 +285,16 @@ const StudyPlans = () => {
                   </CardDescription>
                 </div>
                 <div className="text-right">
-                  <div className="text-3xl font-bold text-blue-600">{progressPercentage}%</div>
+                  <div className="text-3xl font-bold text-blue-600">{progress}%</div>
                   <div className="text-sm text-gray-600">Complete</div>
                 </div>
               </div>
             </CardHeader>
             <CardContent>
-              <Progress value={progressPercentage} className="h-3" />
+              <Progress value={progress} className="h-3" />
               <div className="flex justify-between text-sm text-gray-600 mt-2">
-                <span>{completedMilestones} of {currentPlan.milestones.length} milestones completed</span>
-                <span>{currentPlan.milestones.length - completedMilestones} remaining</span>
+                <span>{done} of {currentPlan.milestones.length} milestones completed</span>
+                <span>{currentPlan.milestones.length - done} remaining</span>
               </div>
             </CardContent>
           </Card>
